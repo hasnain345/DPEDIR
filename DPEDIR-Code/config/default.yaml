@@ -1,0 +1,37 @@
+seed: 42
+image_size: 128
+block_size: 8
+
+model:
+  embedding_dim: 256
+  num_layers: 6
+  num_heads: 8
+  feedforward_dim: 1024
+  dropout: 0.10
+  attention_dropout: 0.10
+  positional_encoding: learned
+
+training:
+  batch_size: 64
+  epochs: 100
+  optimizer: AdamW
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  temperature: 0.07
+  contrastive_weight: 0.5
+  key_views_training: 2
+  key_views_inference: 1
+
+privacy:
+  epsilon: 5.0
+  delta: 0.00001
+  clip_bound: 1.0
+  adjacency: replacement
+  analytical_gaussian: true
+
+retrieval:
+  k: 100
+
+experiments:
+  independent_runs: 5
+  privacy_sweep: [0.5, 1.0, 2.0, 5.0, 10.0, .inf]
